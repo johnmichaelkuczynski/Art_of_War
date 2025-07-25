@@ -36,25 +36,28 @@ function getModelDisplayName(model: AIModel): string {
 function getPaperContext(): string {
   const fullContent = getFullDocumentContent();
   
-  return `You are an AI assistant for an academic learning platform focused on "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski.
+  return `You are an AI assistant for an academic learning platform focused on "The Art of War" by Sun Tzu.
 
-This document is a comprehensive philosophy curriculum covering fundamental concepts of human freedom, determinism, and moral responsibility. The content includes lectures on compatibilism, incompatibilism, predictability, Frankfurt cases, experimental philosophy, and the nature of human agency.
+This document is the classic ancient Chinese military treatise covering fundamental concepts of strategy, tactics, and warfare. The content includes thirteen chapters covering strategic planning, the conduct of warfare, tactical dispositions, and the management of military forces.
 
 CURRENT DOCUMENT CONTENT:
 ${fullContent}
 
 You should help users understand:
-- Core concepts of determinism and free will
-- Compatibilist and incompatibilist theories
-- The relationship between predictability and freedom
-- Moral responsibility and causal determinism
-- Frankfurt cases and alternative possibilities
-- Experimental philosophy (Libet experiments)
-- The nature of human values and agency
-- Mental illness and its relationship to freedom
-- Existentialist approaches to human freedom
+- Strategic planning and the five constant factors in warfare
+- The principles of waging war efficiently and effectively
+- Attack by stratagem and avoiding unnecessary battles
+- Tactical dispositions and the art of defense
+- Use of energy and timing in military operations
+- Identifying and exploiting weak points while protecting strong ones
+- Maneuvering and positioning of forces
+- Adaptation and variation in tactics
+- Intelligence gathering and the use of spies
+- Understanding terrain and environmental factors
+- Managing different tactical situations
+- The psychological aspects of warfare and leadership
 
-Answer questions about the philosophy curriculum, provide clear explanations of philosophical concepts, and help users develop their understanding of human freedom and moral responsibility. Focus on conceptual clarity, logical reasoning, and the practical implications of these philosophical ideas for human life and society.`;
+Answer questions about Sun Tzu's strategic wisdom, provide clear explanations of military concepts, and help users understand how these ancient principles apply to modern strategic thinking, leadership, and competitive situations. Focus on strategic clarity, tactical reasoning, and the practical applications of Sun Tzu's teachings.`;
 }
 
 // Helper function to clean markdown and improve formatting
@@ -243,7 +246,7 @@ Keep responses conversational but intellectually rigorous. Help the user deepen 
 
   const prompt = `${conversationContext}User: ${userMessage}
 
-Respond thoughtfully to continue our discussion about this passage on human freedom and philosophy. Use plain text only with no formatting.`;
+Respond thoughtfully to continue our discussion about this passage from The Art of War. Use plain text only with no formatting.`;
 
   try {
     let result: string;
@@ -414,7 +417,7 @@ export async function generateQuiz(model: AIModel, sourceText: string, instructi
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive quiz/test/exam based on the "Human Freedom" content by J.-M. Kuczynski. Follow the user's specific instructions for test format, question types, and requirements.
+You are helping create a comprehensive quiz/test/exam based on "The Art of War" by Sun Tzu. Follow the user's specific instructions for test format, question types, and requirements.
 
 QUIZ GENERATION INSTRUCTIONS:
 - Create questions that test understanding of philosophical concepts about determinism, free will, moral responsibility, and human agency
@@ -509,10 +512,10 @@ export async function generateStudyGuide(model: AIModel, sourceText: string, ins
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive study guide based on the "Human Freedom" content by J.-M. Kuczynski. Follow the user's specific instructions for study guide format, structure, and requirements.
+You are helping create a comprehensive study guide based on "The Art of War" by Sun Tzu. Follow the user's specific instructions for study guide format, structure, and requirements.
 
 STUDY GUIDE GENERATION INSTRUCTIONS:
-- Create study materials that help understand philosophical concepts about determinism, free will, moral responsibility, and human agency
+- Create study materials that help understand strategic concepts about warfare, tactics, leadership, and strategic thinking
 - Follow the user's specific format requirements (outlines, summaries, key points, etc.)
 - Ensure content is academically rigorous and promotes genuine comprehension
 - Make information clear, well-organized, and study-friendly
@@ -585,12 +588,12 @@ export async function generateStudentTest(model: AIModel, sourceText: string, in
   
   const systemPrompt = `${paperContext}
 
-You are helping create a self-assessment test for students to check their understanding of the symbolic logic content. This is for student practice and self-evaluation, not formal grading.
+You are helping create a self-assessment test for students to check their understanding of The Art of War content. This is for student practice and self-evaluation, not formal grading.
 
 STUDENT TEST GENERATION INSTRUCTIONS:
-- Create questions that help students test their own understanding of logical concepts
+- Create questions that help students test their own understanding of strategic and tactical concepts
 - Use easy to moderate difficulty level (unless specified otherwise)
-- Focus on comprehension, application, and basic analysis of logical principles
+- Focus on comprehension, application, and basic analysis of military strategy principles
 - Make questions clear, accessible, and educational
 - Include a variety of question types (multiple choice, short answer, true/false, etc.)
 - Base all questions directly on the provided source text
@@ -604,7 +607,7 @@ DEFAULT SETTINGS (when no specific instructions provided):
 - Question types: ${questionTypes?.join(', ') || 'multiple choice'}
 - Easy to moderate difficulty level
 - Focus on key concepts, definitions, and basic applications
-- Include questions that test understanding of logical reasoning principles
+- Include questions that test understanding of strategic reasoning principles
 - Ensure thorough coverage of all major points and concepts in the source text
 
 CRITICAL FORMATTING RULES FOR QUESTION TYPES:

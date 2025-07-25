@@ -1,47 +1,23 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { bookContent as paperContent } from "@shared/book-content";
 
-// Create a table of contents based on the Human Freedom philosophy course content
+// Create a table of contents based on The Art of War by Sun Tzu
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
-    // Core Philosophical Concepts
-    { id: "lecture-1", title: "Lecture 1: Determinism", level: 0 },
-    { id: "lecture-2", title: "Lecture 2: Predictability", level: 0 },
-    { id: "lecture-3", title: "Lecture 3: Compatibilism", level: 0 },
-    { id: "lecture-4", title: "Lecture 4: Incompatibilism", level: 0 },
-    
-    // Moral Responsibility
-    { id: "lecture-5", title: "Lecture 5: Determinism and Moral Responsibility", level: 0 },
-    { id: "lecture-6", title: "Lecture 6: Predictability and Moral Responsibility", level: 0 },
-    { id: "lecture-7", title: "Lecture 7: Free Will and Causal Necessity", level: 0 },
-    
-    // Free Will Analysis
-    { id: "lecture-8", title: "Lecture 8: The Coherence of Free Will", level: 0 },
-    { id: "lecture-9", title: "Lecture 9: Alternative Conceptions of Free Will", level: 0 },
-    
-    // Experimental Philosophy
-    { id: "lecture-10", title: "Lecture 10: The Libet Experiment - Description and Data", level: 0 },
-    { id: "lecture-11", title: "Lecture 11: The Libet Experiment - Analysis", level: 0 },
-    { id: "lecture-12", title: "Lecture 12: Neuroscience and Free Will", level: 0 },
-    
-    // Frankfurt Cases
-    { id: "lecture-13", title: "Lecture 13: Frankfurt's Analysis of Freedom", level: 0 },
-    { id: "lecture-14", title: "Lecture 14: Problems with Frankfurt's Analysis", level: 0 },
-    
-    // Nature of Freedom
-    { id: "lecture-15", title: "Lecture 15: The Actual Nature of Human Freedom", level: 0 },
-    { id: "lecture-16", title: "Lecture 16: The Nature of Human Values", level: 0 },
-    
-    // Mental Health and Freedom
-    { id: "lecture-17", title: "Lecture 17: Ego-dystonic vs Ego-syntonic Mental Illness", level: 0 },
-    { id: "lecture-18", title: "Lecture 18: Rationalization and Freedom", level: 0 },
-    
-    // Philosophical Movements
-    { id: "lecture-19", title: "Lecture 19: Existentialism - Strengths and Weaknesses", level: 0 },
-    { id: "lecture-20", title: "Lecture 20: From Freedom to Agency", level: 0 },
-    
-    // Reference Materials
-    { id: "glossary", title: "Comprehensive Glossary", level: 0 }
+    // The Art of War chapters
+    { id: "section-1", title: "I. Laying Plans", level: 0 },
+    { id: "section-2", title: "II. Waging War", level: 0 },
+    { id: "section-3", title: "III. Attack by Stratagem", level: 0 },
+    { id: "section-4", title: "IV. Tactical Dispositions", level: 0 },
+    { id: "section-5", title: "V. Energy", level: 0 },
+    { id: "section-6", title: "VI. Weak Points and Strong", level: 0 },
+    { id: "section-7", title: "VII. Maneuvering", level: 0 },
+    { id: "section-8", title: "VIII. Variation in Tactics", level: 0 },
+    { id: "section-9", title: "IX. The Army on the March", level: 0 },
+    { id: "section-10", title: "X. Terrain", level: 0 },
+    { id: "section-11", title: "XI. The Nine Situations", level: 0 },
+    { id: "section-12", title: "XII. The Attack by Fire", level: 0 },
+    { id: "section-13", title: "XIII. The Use of Spies", level: 0 }
   ];
   
   return tableOfContents;
@@ -62,27 +38,19 @@ export default function NavigationSidebar() {
     // If not found, try to find the content by searching text
     if (!element) {
       const titleMap: { [key: string]: string } = {
-        "lecture-1": "Determinism is the doctrine that nothing is uncaused - that all events follow necessarily",
-        "lecture-2": "Predictability is closely related to, but distinct from, determinism. A system can be deterministic",
-        "lecture-3": "Compatibilism holds that free will and determinism can coexist - that our actions can be both determined and free",
-        "lecture-4": "Incompatibilism is the view that free will and determinism cannot coexist",
-        "lecture-5": "If determinism is true and all our actions are inevitable consequences of prior causes",
-        "lecture-6": "If our actions are predictable, does this undermine moral responsibility",
-        "lecture-7": "If God (or a supercomputer) can predict all of our actions with complete certainty",
-        "lecture-8": "The concept of free will appears to contain an inherent paradox",
-        "lecture-9": "All selves are minds, but not all minds are selves",
-        "lecture-10": "In the early 1980s, neuroscientist Benjamin Libet conducted an experiment",
-        "lecture-11": "The results of Libet's experiment pose a unique challenge to compatibilism",
-        "lecture-12": "According to G.E. Moore and others, freedom requires alternative possibilities",
-        "lecture-13": "According to Harry Frankfurt, freedom is not about having alternative possibilities",
-        "lecture-14": "While Frankfurt's analysis of freedom in terms of second-order desires represents",
-        "lecture-15": "Freedom, properly understood, is not about having alternative possibilities",
-        "lecture-16": "To understand human values, we must first grasp several fundamental points",
-        "lecture-17": "The relationship between mental illness and freedom raises complex questions",
-        "lecture-18": "Rationalization represents one of the most insidious threats",
-        "lecture-19": "Existentialism offers a distinctive approach to human freedom",
-        "lecture-20": "Having examined various conceptions of freedom",
-        "glossary": "Determinism: The doctrine that nothing is uncaused"
+        "section-1": "I. LAYING PLANS",
+        "section-2": "II. WAGING WAR", 
+        "section-3": "III. ATTACK BY STRATAGEM",
+        "section-4": "IV. TACTICAL DISPOSITIONS",
+        "section-5": "V. ENERGY",
+        "section-6": "VI. WEAK POINTS AND STRONG",
+        "section-7": "VII. MANEUVERING",
+        "section-8": "VIII. VARIATION IN TACTICS",
+        "section-9": "IX. THE ARMY ON THE MARCH",
+        "section-10": "X. TERRAIN",
+        "section-11": "XI. THE NINE SITUATIONS",
+        "section-12": "XII. THE ATTACK BY FIRE",
+        "section-13": "XIII. THE USE OF SPIES"
       };
       
       const searchText = titleMap[id];
