@@ -775,4 +775,16 @@ Preferred communication style: Simple, everyday language.
   - VERIFIED WORKING: Podcast generation now creates both text scripts and MP3 audio files successfully
   - Users can select text, generate conversational podcast scripts with AI narration using OpenAI TTS
   - Audio files properly stored in /dist/audio directory and served via Express static routes
-  - Complete workflow: text selection → AI script generation → TTS audio creation → in-app playback and download
+  - Complete workflow: text selection → AI script generation → TTS audio creation → in-app playbook and download
+- July 25, 2025: COMPLETE DOCUMENT REPLACEMENT - The Art of War implementation
+  - REPLACED all existing content with "The Art of War" by Sun Tzu
+  - Updated application title from "Human Freedom" to "The Art of War" in header
+  - Created comprehensive navigation with 13 chapters: I. Laying Plans through XIII. The Use of Spies
+  - Updated all AI context to focus on military strategy, tactics, and warfare principles
+  - Fixed navigation system to properly target Art of War chapter sections
+  - Updated AI prompts across all functions (chat, study guides, quizzes, tests, podcasts) to reference Sun Tzu's strategic wisdom
+  - All API keys activated and working: OpenAI ✅, Anthropic ✅, Perplexity ✅, DeepSeek ✅, Azure Speech ✅
+  - Database schema successfully updated with session_key column for proper chat functionality
+  - VERIFIED WORKING: Podcast generation creates 39-second strategic analysis with proper TTS audio output
+  - All existing functionality preserved: chat, rewrite, passage discussion, quiz/study guide generation, test creation, podcast generation
+  - Complete transformation from philosophy curriculum to classical military strategy education platform
