@@ -3,10 +3,6 @@ import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 import { v4 as uuidv4 } from "uuid";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export interface TTSOptions {
   text: string;
   voice?: string;
@@ -19,6 +15,8 @@ export async function generateTTS(options: TTSOptions): Promise<string> {
   if (!process.env.OPENAI_API_KEY) {
     throw new Error("OpenAI API key not configured");
   }
+
+  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
   // Limit text length for TTS (OpenAI has a 4096 character limit)
   const textToSpeak = text.length > 4000 ? text.substring(0, 4000) + "..." : text;
