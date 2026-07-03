@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { renderMathInElement, renderMathString } from "@/lib/math-renderer";
@@ -31,6 +31,69 @@ export default function DocumentContent({
   const { selection, isSelecting, clearSelection, highlightSelection, removeHighlights } = useTextSelection();
   const [showChunkingModal, setShowChunkingModal] = useState(false);
   const [selectedTextForChunking, setSelectedTextForChunking] = useState("");
+
+  // Split the raw book content into individual chapters so each Table of
+  // Contents entry has a matching anchor (section-1 ... section-13).
+  const chapters = useMemo(() => {
+    // A chapter heading is a Roman numeral (I-XIII) followed by a period and an
+    // ALL-CAPS title on its own line, e.g. "VIII. VARIATION OF TACTICS".
+    const ROMAN: Record<string, number> = {
+      I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7,
+      VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13,
+    };
+    const CHAPTER_HEADING_RE = /^\s*(XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\.\s+[A-Z][A-Z ,;:'&\-\u0152\u0153]*[A-Z]\s*$/;
+
+    const fullText = paperContent.sections
+      .map((section: any) => section.content)
+      .join("\n\n");
+
+    const lines = fullText.split("\n");
+    const result: Array<{ id: string; title: string; content: string }> = [];
+    let preamble: string[] = [];
+    let current: { id: string; title: string; body: string[] } | null = null;
+
+    const pushCurrent = () => {
+      if (current) {
+        result.push({
+          id: current.id,
+          title: current.title,
+          content: current.body.join("\n").trim(),
+        });
+      }
+    };
+
+    for (const line of lines) {
+      const match = line.match(CHAPTER_HEADING_RE);
+      if (match) {
+        pushCurrent();
+        const num = ROMAN[match[1]];
+        current = { id: `section-${num}`, title: line.trim(), body: [] };
+      } else if (current) {
+        current.body.push(line);
+      } else {
+        preamble.push(line);
+      }
+    }
+
+    pushCurrent();
+
+    // Fallback: if no chapter headings were detected, render the original
+    // sections untouched so nothing is lost.
+    if (result.length === 0) {
+      return paperContent.sections.map((section: any, index: number) => ({
+        id: section.id || `section-${index + 1}`,
+        title: section.title || "",
+        content: section.content || "",
+      }));
+    }
+
+    const preambleText = preamble.join("\n").trim();
+    if (preambleText) {
+      result.unshift({ id: "section-intro", title: "", content: preambleText });
+    }
+
+    return result;
+  }, []);
 
 
   // Math rendering is handled in processContentForMathMode function
@@ -295,12 +358,17 @@ export default function DocumentContent({
             </header>
 
             {/* Full Document Content - No Paywall */}
-            {paperContent.sections.map((section: any, index: number) => (
-              <section key={section.id} id={section.id} className="mb-12">
+            {chapters.map((chapter) => (
+              <section key={chapter.id} id={chapter.id} className="mb-12 scroll-mt-24">
+                {chapter.title && (
+                  <h2 className="text-2xl font-bold mb-6 mt-4 text-slate-900 dark:text-slate-100">
+                    {chapter.title}
+                  </h2>
+                )}
                 <div 
                   className={`text-slate-800 dark:text-slate-200 leading-relaxed prose prose-lg max-w-none ${mathMode ? 'document-math-content' : 'document-text-content'}`}
                   dangerouslySetInnerHTML={{ 
-                    __html: processContentForMathMode(section.content) 
+                    __html: processContentForMathMode(chapter.content) 
                   }}
                 />
               </section>
